@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Joakim Hartmann Svendsen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./scss/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Oxygen:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-900 text-white font-oxygen">
+
+    <header id="navbar-placeholder"></header>
+
+    <section class="hero-wrapper">
+        <header class="max-w-[1320px] mx-auto px-4 py-12">
+            <section class="flex flex-col lg:flex-row items-center gap-8">
+                
+                <article class="w-full lg:w-7/12">
+                    <h1 class="hero-title text-5xl lg:text-7xl font-jersey">Joakim Hartmann Svendsen</h1>
+                    <p class="lead mb-8 text-xl opacity-90">Frontend Udvikler med speciale i CSS-frameworks og Sass-arkitektur.</p>
+                    <nav class="flex gap-4 mb-12">
+                        <a href="mailto:joakim@example.com"><button class="btn btn-pink">KONTAKT MIG</button></a>
+                        <a href="/galleri.html"><button class="btn btn-outline-white">SE PROJEKTER</button></a>
+                    </nav>
+                </article>
+
+                <aside class="w-full lg:w-5/12 flex justify-center">
+                    <article class="profile-card">
+                        <figure class="profile-frame mb-4 text-center">
+                            <img src="img/portraet.webp" alt="Joakim Profil" class="img-fluid small-profile-img mx-auto">
+                            <figcaption class="frame-label">FRONTEND DEV</figcaption>
+                        </figure>
+
+                        <section class="character-stats space-y-4">
+                            <article class="stat-item">
+                                <label class="stat-label flex justify-between"><span>Frontend Development</span><span>85%</span></label>
+                                <progress max="100" value="85" class="stat-progress-bar w-full"></progress>
+                            </article>
+                            
+                            <article class="stat-item">
+                                <label class="stat-label flex justify-between"><span>WORDPRESS</span><span>80%</span></label>
+                                <progress max="100" value="80" class="stat-progress-bar w-full"></progress>
+                            </article>
+
+                            <article class="stat-item">
+                                <label class="stat-label flex justify-between"><span>Database</span><span>20%</span></label>
+                                <progress max="100" value="20" class="stat-progress-bar w-full"></progress>
+                            </article>
+                        </section>
+                    </article>
+                </aside>
+
+            </section>
+        </header>
+    </section>
+
+    <main class="max-w-[1320px] mx-auto px-4 py-16">
+        <h2 class="section-line mb-8 text-3xl uppercase font-bold">Færdigheder</h2>
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <article>
+                <section class="custom-card h-full">
+                    <h3 class="text-xl font-bold mb-2">Websites</h3>
+                    <p>Jeg bygger responsive og hurtige webapplikationer med fokus på ren kode og moderne UI/UX principper. Jeg benytter ofte Mobile-first strategier.</p>
+                    <footer class="tags mt-4">#Bootstrap #Sass #JS</footer>
+                </section>
+            </article>
+
+            <article>
+                <section class="custom-card h-full">
+                    <h3 class="text-xl font-bold mb-2">Basale databaser</h3>
+                    <p>Erfaring med strukturering af data og integration mellem frontend og backend via RESTful APIs og real-time databaser som Firebase.</p>
+                    <footer class="tags mt-4">#MySQL #Firebase</footer>
+                </section>
+            </article>
+
+            <article>
+                <section class="custom-card h-full">
+                    <h3 class="text-xl font-bold mb-2">Tegning</h3>
+                    <p>Min baggrund i klassisk kunst giver mig et skarpt øje for komposition, farvelære og detaljer, hvilket direkte kan overføres til digitalt design.</p>
+                    <footer class="tags mt-4">#Klassisk-Kunst</footer>
+                </section>
+            </article>
+        </section>
+    </main>
+
+    <section class="max-w-[1320px] mx-auto px-4 py-16">
+        <h2 class="section-line mb-8 text-3xl uppercase font-bold">UDVALGTE PROJEKTER</h2>
+        <section class="grid grid-cols-1 gap-6">
+            <a href="https://marketing-konsulenten.dk/" class="block text-decoration-none">
+                <article class="custom-card">
+                    <h3 class="text-xl font-bold mb-2">Webudviklig - 2025</h3>
+                    <p>I min praktiksperiode i 2025 assisterede jeg med at designe diverse hjemesider i Wordpress inklusiv min arbejdsgivers nye hjemmeside.</p>
+                    <footer class="tags mt-4">#Wordpress</footer>
+                </article>
+            </a>
+
+            <article class="custom-card">
+                <h3 class="text-xl font-bold mb-2">SEO Tekst</h3>
+                <p>Jeg optimerer digitale løsninger gennem teknisk SEO gennem Google Analytics for at sikre organisk vækst for kunder.</p>
+                <footer class="tags mt-4">#SEO #Google Analytics</footer>
+            </article>
+
+            <a href="/galleri-trailwind.html" class="block text-decoration-none">
+                <article class="custom-card">
+                    <h3 class="text-xl font-bold mb-2">Klassisk tegning og photografering</h3>
+                    <p>Jeg har i ugeligt gået til tegning fra 2024. Derud over har jeg lavet en hobby af at tage billeder.</p>
+                    <footer class="tags mt-4">#Design #Tegning</footer>
+                </article>
+            </a>
+        </section>
+    </section>
+
+    <footer id="footer-placeholder"></footer>
+
+    <script>
+        function includeHTML() {
+            fetch('navbar-trailwind.html')
+                .then(response => response.text())
+                .then(data => document.getElementById('navbar-placeholder').innerHTML = data);
+
+            fetch('footer-trailwind.html')
+                .then(response => response.text())
+                .then(data => document.getElementById('footer-placeholder').innerHTML = data);
+        }
+        window.onload = includeHTML;
+    </script>
+</body>
+</html>

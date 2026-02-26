@@ -1,0 +1,59 @@
+.cyber-footer {
+    border-top: 1px solid $neon-pink;
+    background: rgba(10, 0, 0, 0.9);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: $neon-pink;
+        box-shadow: 0 0 15px $neon-pink;
+    }
+
+    .footer-logo {
+        font-weight: 800;
+        letter-spacing: -1px;
+        color: white;
+    }
+
+    .social-icon {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 14px;
+        margin-left: 20px;
+        padding: 5px 10px;
+        border: 1px solid transparent;
+        transition: all 0.3s ease;
+
+        &:hover {
+            color: $cyan-glow;
+            border-color: $cyan-glow;
+            box-shadow: 0 0 10px rgba($cyan-glow, 0.5);
+            text-shadow: 0 0 5px $cyan-glow;
+        }
+    }
+
+    .footer-divider {
+        border-color: rgba($grid-color, 0.2);
+        margin: 32px 0;
+    }
+
+    .footer-contact a {
+        color: $neon-pink;
+        text-decoration: none;
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    .tracking-wider {
+        letter-spacing: 3px;
+        opacity: 0.6;
+    }
+}

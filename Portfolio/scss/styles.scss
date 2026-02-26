@@ -1,0 +1,187 @@
+$neon-pink: #E504A1;
+$grid-color: #E504A1;
+$bg-dark: #2A0000;
+$cyan-glow: #00D1FF;
+$dark-red: #2A0000;
+
+@import 'navbar';
+@import 'footer';
+
+
+@mixin cyber-background {
+    background-color: $bg-dark !important;
+    background-image: 
+        linear-gradient(rgba($grid-color, 0.3) 2px, transparent 2px), 
+        linear-gradient(to right, rgba($grid-color, 0.3) 2px, transparent 2px) !important;
+    background-size: 100px 100px !important;
+    background-attachment: fixed !important;
+}
+
+html, body {
+    @include cyber-background;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    color: white !important;
+    font-family: "Jersey 15", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.container, .container-fluid, .card {
+    background-color: transparent !important;
+}
+
+.custom-card {
+    background: rgba(0, 0, 0, 0.6) !important;
+    border: 1px solid $grid-color !important;
+    box-shadow: 0 0 15px rgba($grid-color, 0.5);
+    border-radius: 10px;
+    padding: 2rem;
+    color: white;
+}
+
+.btn-pink {
+    background-color: $neon-pink !important;
+    color: rgb(255, 255, 255) !important;
+    border: 2px solid $neon-pink !important;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    
+    box-shadow: 0 0 10px rgba($neon-pink, 0.5);
+
+    &:hover {
+        background-color: transparent !important;
+        color: $neon-pink !important;
+        box-shadow: 0 0 20px rgba($neon-pink, 0.8);
+        transform: scale(1.05);
+    }
+}
+
+.btn-outline-white {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    color: white !important;
+    border: 2px solid white !important;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: all 0.3s ease;
+
+    &:hover {
+        background-color: white !important;
+        color: $cyan-glow !important;
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        transform: scale(1.05);
+    }
+}
+
+.section-line {
+    border-left: 5px solid $cyan-glow;
+    padding-left: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+section.container {
+    .custom-card {
+        transition: all 0.4s cubic-bezier(0.2, 0.8, 0.3, 1.3);
+        position: relative;
+        overflow: hidden;
+
+        &:hover {
+            border-color: $cyan-glow !important;
+            box-shadow: 0 0 25px rgba($cyan-glow, 0.4), 
+                        inset 0 0 10px rgba($cyan-glow, 0.2);
+            
+            transform: translateX(10px) scale(1.01);
+
+            h3 {
+                color: $cyan-glow;
+                transition: color 0.3s ease;
+            }
+            
+        }
+
+        &::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            background: $cyan-glow;
+            transition: width 0.2s ease;
+        }
+
+        &:hover::before {
+            width: 4px;
+        }
+    }
+}
+
+.hero-wrapper {
+    background-color: rgba(40, 40, 40, 0.2) !important;
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid rgba($cyan-glow, 0.2);
+}
+
+.profile-card {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid $cyan-glow;
+    padding: 25px;
+    border-radius: 8px;
+    max-width: 340px;
+}
+
+.small-profile-img {
+    max-width: 180px !important;
+    border: 1px solid $neon-pink;
+}
+
+.frame-label {
+    background: $neon-pink;
+    color: #fff;
+    font-size: 0.7rem;
+    font-family: monospace;
+    display: inline-block;
+    padding: 2px 8px;
+    margin-top: -10px;
+    position: relative;
+    z-index: 2;
+}
+
+.stat-item {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+
+    .stat-label {
+        display: flex;
+        justify-content: space-between;
+        color: $cyan-glow;
+        font-family: 'Courier New', monospace;
+        font-size: 0.85rem;
+        margin-bottom: 5px;
+    }
+}
+
+.stat-progress-bar {
+    width: 100%;
+    height: 10px;
+    appearance: none;
+    border: 1px solid rgba($cyan-glow, 0.4);
+    background: rgba(255, 255, 255, 0.1);
+
+    &::-webkit-progress-bar { background: transparent; }
+    &::-webkit-progress-value {
+        background: linear-gradient(90deg, $neon-pink, $cyan-glow);
+        box-shadow: 0 0 10px $cyan-glow;
+    }
+    &::-moz-progress-bar {
+        background: linear-gradient(90deg, $neon-pink, $cyan-glow);
+    }
+}
+
+@import 'fontSize';

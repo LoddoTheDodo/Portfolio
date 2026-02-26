@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Joakim Hartmann Svendsen</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./scss/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Oxygen:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header id="navbar-placeholder"></header>
+
+    <section class="hero-wrapper">
+        <header class="container pt-5 pb-5">
+            <section class="row align-items-center">
+                
+                <article class="col-lg-7">
+                    <h1 class="hero-title">Joakim Hartmann Svendsen</h1>
+                    <p class="lead mb-4">Frontend Udvikler med speciale i CSS-frameworks og Sass-arkitektur.</p>
+                    <nav class="d-flex gap-3 mb-5">
+                        <a href="mailto:joakim@example.com"><button class="btn btn-pink">KONTAKT MIG</button></a>
+                        <a href="/galleri.html"><button class="btn btn-outline-white">SE PROJEKTER</button></a>
+                    </nav>
+                </article>
+
+                <aside class="col-lg-5 d-flex justify-content-center">
+                    <article class="profile-card">
+                        <figure class="profile-frame mb-4 text-center">
+                            <img src="img/portraet.webp" alt="Joakim Profil" class="img-fluid small-profile-img">
+                            <figcaption class="frame-label">FRONTEND DEV</figcaption>
+                        </figure>
+
+                        <section class="character-stats">
+                            <article class="stat-item">
+                                <label class="stat-label"><span>Frontend Development</span><span>85%</span></label>
+                                <progress max="100" value="85" class="stat-progress-bar"></progress>
+                            </article>
+                            
+                            <article class="stat-item">
+                                <label class="stat-label"><span>WORDPRESS</span><span>80%</span></label>
+                                <progress max="100" value="80" class="stat-progress-bar"></progress>
+                            </article>
+
+                            <article class="stat-item">
+                                <label class="stat-label"><span>Database</span><span>20%</span></label>
+                                <progress max="100" value="20" class="stat-progress-bar"></progress>
+                            </article>
+                        </section>
+                    </article>
+                </aside>
+
+            </section>
+        </header>
+    </section>
+
+    <main class="container py-5">
+        <h2 class="section-line mb-4">Færdigheder</h2>
+        <section class="row g-4">
+            <article class="col-md-4">
+                <section class="custom-card h-100">
+                    <h3>Websites</h3>
+                    <p>Jeg bygger responsive og hurtige webapplikationer med fokus på ren kode og moderne UI/UX principper. Jeg benytter ofte Mobile-first strategier.</p>
+                    <footer class="tags">#Bootstrap #Sass #JS</footer>
+                </section>
+            </article>
+            <article class="col-md-4">
+                <section class="custom-card h-100">
+                    <h3>Basale databaser</h3>
+                    <p>Erfaring med strukturering af data og integration mellem frontend og backend via RESTful APIs og real-time databaser som Firebase.</p>
+                    <footer class="tags">#MySQL #Firebase</footer>
+                </section>
+            </article>
+            <article class="col-md-4">
+                <section class="custom-card h-100">
+                    <h3>Tegning</h3>
+                    <p>Min baggrund i klassisk kunst giver mig et skarpt øje for komposition, farvelære og detaljer, hvilket direkte kan overføres til digitalt design.</p>
+                    <footer class="tags">#Klassisk-Kunst</footer>
+                </section>
+            </article>
+        </section>
+    </main>
+
+    <section class="container py-5">
+        <h2 class="section-line mb-4">UDVALGTE PROJEKTER</h2>
+        <section class="row g-4">
+            <a href="https://marketing-konsulenten.dk/" class="col-12 text-decoration-none">
+                <article class="custom-card">
+                    <h3>Webudviklig - 2025</h3>
+                    <p>I min praktiksperiode i 2025 assisterede jeg med at designe diverse hjemesider i Wordpress inklusiv min arbejdsgivers nye hjemmeside.</p>
+                    <footer class="tags">#Wordpress</footer>
+                </article>
+            </a>
+            <article class="col-12">
+                <section class="custom-card">
+                    <h3>SEO Tekst</h3>
+                    <p>Jeg optimerer digitale løsninger gennem teknisk SEO gennem Google Analytics for at sikre organisk vækst for kunder.</p>
+                    <footer class="tags">#SEO #Google Analytics</footer>
+                </section>
+            </article>
+            <a href="/galleri.html" class="col-12 text-decoration-none">
+                <article class="custom-card">
+                    <h3>Klassisk tegning og photografering</h3>
+                    <p>Jeg har i ugeligt gået til tegning fra 2024. Derud over har jeg lavet en hobby af at tage billeder.</p>
+                    <footer class="tags">#Design #Tegning</footer>
+                </article>
+            </a>
+        </section>
+    </section>
+
+    <footer id="footer-placeholder"></footer>
+
+    <script>
+        function includeHTML() {
+            fetch('navbar.html')
+                .then(response => response.text())
+                .then(data => document.getElementById('navbar-placeholder').innerHTML = data);
+
+            fetch('footer.html')
+                .then(response => response.text())
+                .then(data => document.getElementById('footer-placeholder').innerHTML = data);
+        }
+        window.onload = includeHTML;
+    </script>
+</body>
+</html>

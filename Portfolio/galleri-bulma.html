@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Galleri</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.0/css/bulma.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Oxygen:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./scss/styles-sass.css">
+    <link rel="stylesheet" href="./scss/gallery.css">
+</head>
+
+<body class="site-body"> <header id="navbar-placeholder"></header>
+    
+    <section id="fullscreen-viewer" onclick="closeViewer()"></section>
+
+    <main class="section mt-6">
+        <style>
+            .filter-btn {
+                background-color: rgba(0, 0, 0, 0.8);
+                color: white;
+                border: 2px solid white;
+                padding: 10px 25px;
+                text-transform: uppercase;
+                font-weight: bold;
+                letter-spacing: 2px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                margin-bottom: 0.5rem;
+            }
+
+            .filter-btn:hover {
+                border-color: #00D1FF;
+                color: #00D1FF;
+                box-shadow: 0 0 15px #00D1FF;
+            }
+
+            .filter-btn.active {
+                background-color: #ff00ff;
+                color: #000;
+                border-color: #ff00ff;
+                box-shadow: 0 0 25px #ff00ff;
+            }
+        </style>
+
+        <section class="container">
+            <header class="mb-6">
+                <h1 class="hero-title title is-1 font-jersey">Galleri</h1>
+            </header>
+            
+            <nav class="buttons are-medium mb-6">
+                <button class="filter-btn active" onclick="filterGallery('alle')">ALLE</button>
+                <button class="filter-btn" onclick="filterGallery('tegninger')">TEGNINGER</button>
+                <button class="filter-btn" onclick="filterGallery('websites')">WEBSITES</button>
+                <button class="filter-btn" onclick="filterGallery('photos')">PHOTOS</button>
+            </nav>
+
+            <section class="columns is-multiline is-variable is-4" id="gallery-grid">
+                </section>
+        </section>
+    </main>
+
+    <footer id="footer-placeholder"></footer>
+
+    <script src="./js/gallery.js"></script>
+    <script>
+        function includeHTML() {
+            fetch('navbar-bulma.html')
+                .then(res => res.text())
+                .then(data => {
+                    document.getElementById('navbar-placeholder').innerHTML = data;
+                });
+
+            fetch('footer-bulma.html')
+                .then(res => res.text())
+                .then(data => {
+                    document.getElementById('footer-placeholder').innerHTML = data;
+                });
+        }
+        window.onload = includeHTML;
+    </script>
+</body>
+</html>

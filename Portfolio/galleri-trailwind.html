@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Galleri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Oxygen:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./scss/styles.css">
+    <link rel="stylesheet" href="./scss/gallery.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'jersey': ['"Jersey 15"', 'serif'],
+                        'oxygen': ['Oxygen', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer components {
+            .filter-btn {
+                @apply bg-black/80 text-white border-2 border-white py-2.5 px-6 
+                       uppercase font-bold tracking-[2px] cursor-pointer transition-all duration-300;
+            }
+
+            .filter-btn:hover {
+                @apply border-[#00D1FF] text-[#00D1FF] shadow-[0_0_15px_#00D1FF];
+            }
+
+            .filter-btn.active {
+                @apply bg-[#ff00ff] text-black border-[#ff00ff] shadow-[0_0_25px_#ff00ff];
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-[#1a1a2e] text-white font-oxygen">
+
+    <header id="navbar-placeholder"></header>
+    
+    <section id="fullscreen-viewer" class="fixed inset-0 z-[100] hidden bg-black/90 cursor-pointer" onclick="closeViewer()"></section>
+
+    <main class="max-w-[1320px] mx-auto px-4 py-16">
+        
+        <header class="mb-12">
+            <h1 class="text-6xl lg:text-8xl font-jersey mb-8">Galleri</h1>
+        </header>
+        
+        <nav class="flex flex-wrap gap-4 mb-12">
+            <button class="filter-btn active" onclick="filterGallery('alle')">ALLE</button>
+            <button class="filter-btn" onclick="filterGallery('tegninger')">TEGNINGER</button>
+            <button class="filter-btn" onclick="filterGallery('websites')">WEBSITES</button>
+            <button class="filter-btn" onclick="filterGallery('photos')">PHOTOS</button>
+        </nav>
+
+        <section class="flex flex-wrap -m-4" id="gallery-grid">
+            </section>
+
+    </main>
+
+    <footer id="footer-placeholder"></footer>
+
+    <script src="./js/gallery.js"></script>
+    <script>
+        function includeHTML() {
+            fetch('navbar-trailwind.html')
+                .then(res => res.text())
+                .then(data => document.getElementById('navbar-placeholder').innerHTML = data);
+
+            fetch('footer-trailwind.html')
+                .then(res => res.text())
+                .then(data => document.getElementById('footer-placeholder').innerHTML = data);
+        }
+        window.onload = includeHTML;
+    </script>
+</body>
+</html>
